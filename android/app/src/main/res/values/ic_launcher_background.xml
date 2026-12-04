@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DriveIn dark panel — matches the app's join-screen surface
+         and the Play listing icon background. -->
+    <color name="ic_launcher_background">#0E1018</color>
+</resources>

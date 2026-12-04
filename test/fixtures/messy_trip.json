@@ -1,0 +1,30 @@
+{
+  "_comment": "Synthetic 20-minute rush-hour trip: 3 hard brakes (y>15 at t=30,60,90s), 1 aggressive acceleration (y<-15 at t=120s), 45s sustained speeding at 55 km/h on a 50 km/h road (t=150..195s), clear weather. tripStartTime is a NAIVE local ISO string (no TZ offset) so DateTime.parse returns local hour=9 regardless of test-host timezone; a +HH:MM suffix would be reinterpreted as UTC and shift the contextForHour bucket. Expected score calculation: hour=9 -> contextForHour returns Rush Hour, multiplier 1.2; mockWeather='clear' -> weatherMultiplier 1.0; effectiveMultiplier = 1.2 * 1.0 = 1.2. Event deduction: 4 events * (perEventBaseDeduction 2 * 1.2).round() = 4 * 2 = 8 (per-event rounding mirrors trip_engine.dart). Speeding deduction: 45 continuous speeding seconds, every 5s fires a tick -> 9 ticks. over=5 km/h <= speedingTier1Cutoff (10) -> base=1. Applied = 9 * (1 * 1.2).round() = 9 * 1 = 9. finalScore = 100 - 8 - 9 = 83. Tolerance for test: ±1 (rounding/off-by-one safety). If scoring math legitimately changes, update this value AND amend this comment — never silently re-tune.",
+  "fixtureVersion": 1,
+  "tripStartTime": "2026-04-18T09:15:00",
+  "accelerometerSamples": [
+    {"timestampMs": 0,       "x": 0.0, "y": 0.0,   "z": 9.8},
+    {"timestampMs": 30000,   "x": 0.0, "y": 20.0,  "z": 9.8},
+    {"timestampMs": 31000,   "x": 0.0, "y": 0.0,   "z": 9.8},
+    {"timestampMs": 60000,   "x": 0.0, "y": 20.0,  "z": 9.8},
+    {"timestampMs": 61000,   "x": 0.0, "y": 0.0,   "z": 9.8},
+    {"timestampMs": 90000,   "x": 0.0, "y": 20.0,  "z": 9.8},
+    {"timestampMs": 91000,   "x": 0.0, "y": 0.0,   "z": 9.8},
+    {"timestampMs": 120000,  "x": 0.0, "y": -20.0, "z": 9.8},
+    {"timestampMs": 121000,  "x": 0.0, "y": 0.0,   "z": 9.8},
+    {"timestampMs": 300000,  "x": 0.0, "y": 0.0,   "z": 9.8},
+    {"timestampMs": 1200000, "x": 0.0, "y": 0.0,   "z": 9.8}
+  ],
+  "gpsSamples": [
+    {"timestampMs": 0,       "lat": 12.9, "lng": 77.6, "speedKmh": 30.0, "gyroZ": 0.0, "roadClass": "primary"},
+    {"timestampMs": 150000,  "lat": 12.9, "lng": 77.6, "speedKmh": 55.0, "gyroZ": 0.0, "roadClass": "primary"},
+    {"timestampMs": 195000,  "lat": 12.9, "lng": 77.6, "speedKmh": 30.0, "gyroZ": 0.0, "roadClass": "primary"},
+    {"timestampMs": 600000,  "lat": 12.9, "lng": 77.6, "speedKmh": 30.0, "gyroZ": 0.0, "roadClass": "primary"},
+    {"timestampMs": 1200000, "lat": 12.9, "lng": 77.6, "speedKmh": 0.0,  "gyroZ": 0.0, "roadClass": "primary"}
+  ],
+  "mockSpeedLimits": {"12.9,77.6": 50},
+  "mockWeather": "clear",
+  "expectedScore": 83,
+  "expectedEventCounts": {"braking": 3, "acceleration": 1, "turn": 0},
+  "expectedSpeedingSeconds": 45
+}

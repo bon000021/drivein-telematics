@@ -1,0 +1,113 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>
+    <!-- Media-playback keepalive (MediaKeepAliveService) — the One UI
+         Doze countermeasure. See that service for the rationale. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+    <!-- Held by the geolocator foreground service so the CPU doesn't sleep
+         mid-trip and miss accelerometer / GPS samples. Paired with
+         enableWakeLock=true on the ForegroundNotificationConfig in
+         trip_engine.dart. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <!-- Required for Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
+         to actually pop the system dialog. Without this declared, the
+         intent silently no-ops on every Android version — the symptom is
+         "tapping Allow on the Battery optimisation tile does nothing."
+         Google Play classifies this as a restricted permission; supply
+         justification at publish time (trip recording needs the
+         whitelist to survive Doze). Sideloaded pilot APKs unaffected. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+    <!-- Vehicle beacons (restored 2026-07-13, runtime toggle default
+         OFF). BLE scan declared neverForLocation because beacons
+         signal vehicle PRESENCE, not positioning; keeps the permission
+         unlinked from location in Play review. Legacy pair covers
+         Android ≤11. Runtime-requested only when the beacon toggle is
+         enabled on the Beta screen. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation"/>
+    <!-- flutter_blue_plus requires CONNECT alongside SCAN to start a
+         scan at all (field-verified on One UI 5). We never actually
+         connect to beacons (non-connectable advertisers). -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30"/>
+    <!-- Companion Device Manager (2026-07-13): pairing the app with
+         the in-vehicle DriveIn beacon grants smartwatch-class
+         background exemptions — the One UI Doze-kill countermeasure
+         (decisive drive 2026-07-13 proved every standard exemption is
+         ignored). RUN_IN_BACKGROUND + USE_DATA_IN_BACKGROUND are
+         install-time (normal) permissions that take effect once a CDM
+         association exists; OBSERVE_COMPANION_DEVICE_PRESENCE lets the
+         app be woken when the paired beacon comes into range (also the
+         Phase 2 auto-start hook). -->
+    <uses-feature android:name="android.software.companion_device_setup"
+        android:required="false"/>
+    <uses-permission android:name="android.permission.REQUEST_COMPANION_RUN_IN_BACKGROUND"/>
+    <uses-permission android:name="android.permission.REQUEST_COMPANION_USE_DATA_IN_BACKGROUND"/>
+    <uses-permission android:name="android.permission.REQUEST_OBSERVE_COMPANION_DEVICE_PRESENCE"/>
+    <application
+        android:label="DriveIn"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+        <!-- Resolved at build time from lib/core/secrets.dart via the
+             manifestPlaceholder set in app/build.gradle.kts. Don't hardcode
+             a key here — it'll go out of sync with the Dart-side constant. -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${MAPS_API_KEY}"/>
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- Media-playback keepalive service (One UI Doze
+             countermeasure). Runs only during an active trip, started
+             from MainActivity alongside the trip CPU wake lock. -->
+        <service
+            android:name=".MediaKeepAliveService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback"/>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+        <package android:name="com.whatsapp"/>
+        <package android:name="com.whatsapp.w4b"/>
+    </queries>
+</manifest>

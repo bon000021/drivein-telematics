@@ -1,0 +1,36 @@
+{
+  "_comment": "Clean 15-minute daytime trip — zero events, steady 40 km/h on a 50 km/h road, clear weather. tripStartTime is stored as a NAIVE local ISO string (no TZ offset) so DateTime.parse returns local hour=10 regardless of where the tests run. Any +HH:MM suffix would be re-interpreted as UTC and shift the contextForHour bucket. Expected score calculation: hour=10 -> contextForHour returns normal (1.0x); mockWeather='clear' -> weatherMultiplier 1.0; effectiveMultiplier 1.0. Zero detected events -> 0 event deduction. 40 km/h < 50 km/h limit for every sample -> 0 speeding seconds, 0 speed deduction. finalScore = 100 - 0 - 0 = 100. If any future scoring change breaks this invariant (clean trip = 100), investigate BEFORE updating this value.",
+  "fixtureVersion": 1,
+  "tripStartTime": "2026-04-18T10:00:00",
+  "accelerometerSamples": [
+    {"timestampMs": 0,      "x": 0.0, "y": 0.0, "z": 9.8},
+    {"timestampMs": 90000,  "x": 0.1, "y": 0.2, "z": 9.8},
+    {"timestampMs": 180000, "x": 0.0, "y": -0.1, "z": 9.8},
+    {"timestampMs": 270000, "x": 0.2, "y": 0.1, "z": 9.8},
+    {"timestampMs": 360000, "x": -0.1, "y": 0.0, "z": 9.8},
+    {"timestampMs": 450000, "x": 0.0, "y": 0.2, "z": 9.8},
+    {"timestampMs": 540000, "x": 0.1, "y": -0.2, "z": 9.8},
+    {"timestampMs": 630000, "x": 0.0, "y": 0.0, "z": 9.8},
+    {"timestampMs": 720000, "x": -0.2, "y": 0.1, "z": 9.8},
+    {"timestampMs": 810000, "x": 0.0, "y": 0.0, "z": 9.8},
+    {"timestampMs": 900000, "x": 0.0, "y": 0.0, "z": 9.8}
+  ],
+  "gpsSamples": [
+    {"timestampMs": 0,      "lat": 12.9, "lng": 77.6, "speedKmh": 40.0, "gyroZ": 0.0, "roadClass": "primary"},
+    {"timestampMs": 90000,  "lat": 12.9, "lng": 77.6, "speedKmh": 40.0, "gyroZ": 0.0, "roadClass": "primary"},
+    {"timestampMs": 180000, "lat": 12.9, "lng": 77.6, "speedKmh": 40.0, "gyroZ": 0.0, "roadClass": "primary"},
+    {"timestampMs": 270000, "lat": 12.9, "lng": 77.6, "speedKmh": 40.0, "gyroZ": 0.0, "roadClass": "primary"},
+    {"timestampMs": 360000, "lat": 12.9, "lng": 77.6, "speedKmh": 40.0, "gyroZ": 0.0, "roadClass": "primary"},
+    {"timestampMs": 450000, "lat": 12.9, "lng": 77.6, "speedKmh": 40.0, "gyroZ": 0.0, "roadClass": "primary"},
+    {"timestampMs": 540000, "lat": 12.9, "lng": 77.6, "speedKmh": 40.0, "gyroZ": 0.0, "roadClass": "primary"},
+    {"timestampMs": 630000, "lat": 12.9, "lng": 77.6, "speedKmh": 40.0, "gyroZ": 0.0, "roadClass": "primary"},
+    {"timestampMs": 720000, "lat": 12.9, "lng": 77.6, "speedKmh": 40.0, "gyroZ": 0.0, "roadClass": "primary"},
+    {"timestampMs": 810000, "lat": 12.9, "lng": 77.6, "speedKmh": 40.0, "gyroZ": 0.0, "roadClass": "primary"},
+    {"timestampMs": 900000, "lat": 12.9, "lng": 77.6, "speedKmh": 40.0, "gyroZ": 0.0, "roadClass": "primary"}
+  ],
+  "mockSpeedLimits": {"12.9,77.6": 50},
+  "mockWeather": "clear",
+  "expectedScore": 100,
+  "expectedEventCounts": {"braking": 0, "acceleration": 0, "turn": 0},
+  "expectedSpeedingSeconds": 0
+}

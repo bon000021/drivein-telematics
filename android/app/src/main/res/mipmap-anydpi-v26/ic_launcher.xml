@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive launcher icon (API 26+): launchers mask this to their
+     shape (circle / squircle / rounded square). Foreground keeps the
+     DI monogram inside the central 66% safe zone; density mipmaps
+     ic_launcher.png remain as the legacy fallback for API < 26. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background"/>
+    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+</adaptive-icon>

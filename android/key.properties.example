@@ -1,0 +1,7 @@
+# Copy to android/key.properties and fill in your own values to produce a
+# signed release build. Without this file the Gradle config falls back to
+# debug signing, so `flutter build apk` still works for local testing.
+storePassword=YOUR_KEYSTORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=upload
+storeFile=../upload-keystore.jks
