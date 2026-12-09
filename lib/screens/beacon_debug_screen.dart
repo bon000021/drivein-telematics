@@ -3,7 +3,7 @@
 // Live view of every DriveIn beacon in sight with smoothed RSSI,
 // refreshed as adverts arrive. Exists to gather real-world signal
 // data (through-dashboard attenuation, front-seat vs rear-seat gap)
-// before Phase 2 trusts the strongest-RSSI disambiguation heuristic.
+// before anything trusts the strongest-RSSI disambiguation heuristic.
 //
 // The scanner runs only while this screen is mounted (or TripScreen
 // with the toggle ON) — see the scan-mode policy in beacon_scanner.

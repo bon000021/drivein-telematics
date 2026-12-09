@@ -78,7 +78,7 @@ def analyze_file(path, gap_threshold_s=5):
 
     for g in gaps[:30]:
         # Classify. Displacement outranks endpoint speeds: the
-        # 2026-07-04 drive froze at a momentary stop and woke after
+        # One test drive froze at a momentary stop and woke after
         # parking (speed 0 -> 0) yet covered 9.2 km in the gap — a
         # speeds-first rule labelled that "STATIONARY (legitimate)".
         # 200 m threshold clears parked-GPS jitter by an order of

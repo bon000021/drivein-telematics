@@ -39,7 +39,7 @@ const int kProgressPillMinTrips = 3;
 const String kAdvancedScoringPref = 'advanced_scoring_enabled';
 
 // Editable profile name, set at first-launch registration or via
-// Profile → Edit Name. Defaults are EMPTY (2026-07-06 — earlier builds
+// Profile → Edit Name. Defaults are EMPTY (earlier builds
 // shipped the developer's own name as the default, which leaked into
 // greetings and would have leaked into self-registered driver rows).
 // UI rule: no name set → greet without a name ("Good morning", not
@@ -47,7 +47,7 @@ const String kAdvancedScoringPref = 'advanced_scoring_enabled';
 const String kUserFirstNamePref = 'user_first_name';
 const String kUserLastNamePref = 'user_last_name';
 
-/// Phone number collected at first-launch registration (2026-07-06).
+/// Phone number collected at first-launch registration.
 /// Sent with the driver's self-registration when they join a fleet so
 /// the fleet manager sees a callable number on the pending-approval
 /// row. Never shown publicly; empty when registration was skipped.

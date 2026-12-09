@@ -237,7 +237,7 @@ const Map<String, String> _hi = {
   'Share CSV': 'CSV साझा करें',
   'PDF export coming soon.': 'PDF निर्यात जल्द ही आ रहा है।',
 
-  // ── AccountScreen (Part 2.5 Hindi coverage pass, 2026-05-26) ────────
+  // ── AccountScreen (Hindi coverage pass) ───────────────────────
   'Edit Name': 'नाम बदलें',
   'Save': 'सहेजें',
   'Verified Driver': 'सत्यापित ड्राइवर',

@@ -1,9 +1,9 @@
 -- Migration 006 — driver-management RLS policies.
 -- Fixes the "new row violates row-level security policy for table
 -- drivers" error when fleet managers try to add/edit/delete a
--- driver via the dashboard's M5 driver-management UI.
+-- driver via the dashboard's driver-management UI.
 --
--- Original Part 2 schema only had a SELECT policy on `drivers`
+-- The original schema only had a SELECT policy on `drivers`
 -- (provisioning was assumed to happen via the SQL Editor as
 -- DriveIn admin). Now that fleet managers do it themselves
 -- through the dashboard, INSERT/UPDATE/DELETE need explicit

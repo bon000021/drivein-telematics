@@ -192,7 +192,7 @@ class DatabaseHelper {
           } catch (_) {}
         }
         if (oldVersion < 8) {
-          // Trip-history route preview (2026-07-06). The summary screen
+          // Trip-history route preview. The summary screen
           // snapshots its already-rendered route map to a local PNG and
           // reverse-geocodes the endpoints — both were previously
           // display-only and discarded. Persisting them lets the

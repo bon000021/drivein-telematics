@@ -62,9 +62,9 @@ VehicleOption? findVehicleOption(String label) {
   return null;
 }
 
-// TODO(vahan-verify): Replace self-declaration with Vahan API RC lookup once
-// backend is live. API: https://vahan.parivahan.gov.in/
-// This will cross-check reg number against owner name in the MoRTH database.
+// Vehicle details are self-declared. There is no registration-certificate
+// lookup, so the registration number is not cross-checked against any
+// external vehicle registry.
 Future<bool> showAddVehicleFlow(BuildContext context) async {
   final selectedType = await showModalBottomSheet<String>(
     context: context,

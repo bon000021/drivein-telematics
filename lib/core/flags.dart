@@ -1,6 +1,6 @@
 // Compile-time feature flags.
 
-/// Pilot mode (2026-07-06): hides every not-yet-real surface so fleet
+/// Pilot mode: hides every not-yet-real surface so fleet
 /// pilot drivers never tap into a dead end. What it hides:
 ///   - Drawer: Learn / Community / Insurance tiles (placeholder pages;
 ///     pages stay in the IndexedStack so tab indices are stable)
@@ -28,7 +28,7 @@
 /// gated by this.
 const bool kPilotMode = true;
 
-/// Beacon prototype in-build switch. Re-enabled 2026-07-13: the
+/// Beacon prototype in-build switch. Re-enabled because the
 /// decisive drive proved One UI freezes even maximally-exempted Play
 /// installs, so the beacon graduated from vehicle-attribution
 /// prototype to the Doze-immunity plan — CDM companion pairing with

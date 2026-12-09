@@ -46,9 +46,9 @@ create policy "admins can read all fleets"
 
 -- ── 3. drivers ──────────────────────────────────────────────────────────
 -- Fleet managers can SEE / ADD / EDIT / DELETE drivers in fleets
--- they're mapped to via fleet_users. Migration 006 (2026-05-27)
--- added the INSERT/UPDATE/DELETE policies when M5's driver
--- management UI started letting managers do this themselves.
+-- they're mapped to via fleet_users. Migration 006 added the
+-- INSERT/UPDATE/DELETE policies when the driver-management UI
+-- started letting managers do this themselves.
 drop policy if exists "fleet members can read their drivers" on drivers;
 create policy "fleet members can read their drivers"
   on drivers for select
@@ -163,7 +163,7 @@ create policy "users can read their own admin row"
 
 -- ── 7. fleet_activity_log ───────────────────────────────────────────────
 -- Read: DriveIn admins ONLY. Support team is the audit authority
--- across every fleet (decided 2026-05-27). Fleet managers do not
+-- across every fleet. Fleet managers do not
 -- see their own log; if they need to know "who did X", they ask
 -- DriveIn support. Trade-off vs the originally-planned peer-
 -- transparency model: less self-service for fleets, simpler trust

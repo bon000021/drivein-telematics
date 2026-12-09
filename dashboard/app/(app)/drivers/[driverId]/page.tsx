@@ -112,7 +112,7 @@ export default async function DriverDetailPage({
       {/* Two columns on wide screens — chart + trips on the left,
           insights panel on the right. Stacked on narrow. Previously
           had a "top harsh-event locations" mini-map under the
-          insights, removed 2026-05-27: 3 random pins on a city map
+          insights, since removed: 3 random pins on a city map
           didn't tell a story (the per-trip map shows the same data
           in context with the route polyline). */}
       <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6">

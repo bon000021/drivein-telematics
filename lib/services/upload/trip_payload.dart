@@ -70,7 +70,7 @@ Map<String, dynamic> buildTripPayload({
     // rejects unknown columns. With the flag off (every current user)
     // the keys are absent and payloads are byte-identical to before.
     // Landed in the schema day-one so pilot trips are never
-    // vehicle-unattributable (beacon spec, WHY #6).
+    // vehicle-unattributable (see hardware/README.md).
     'beacon_fleet_id': ?result.beaconFleetId,
     'beacon_vehicle_id': ?result.beaconVehicleId,
   };

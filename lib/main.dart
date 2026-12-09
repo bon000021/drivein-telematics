@@ -76,7 +76,7 @@ class DriveInApp extends StatefulWidget {
 
 class _DriveInAppState extends State<DriveInApp> {
   // Periodic queue drain while the app is in the foreground. 5-minute
-  // cadence per the fleet pipeline spec. Worker is connectivity-gated
+  // cadence. Worker is connectivity-gated
   // and singleton-guarded, so this fires cheaply when offline / idle.
   Timer? _uploadTimer;
 
@@ -101,7 +101,7 @@ class _DriveInAppState extends State<DriveInApp> {
     final brightness = isDark ? Brightness.dark : Brightness.light;
     // Onboarding flow: language → welcome cinematic → CityZoom →
     // MainShell. Name + phone moved into the fleet-join gate (one
-    // window with the code, 2026-07-13) — the standalone registration
+    // window with the code) — the standalone registration
     // screen is gone. The permissions explainer appears as a
     // translucent overlay on top of MainShell on first mount (handled
     // inside MainShell), so it's a one-shot but the home dashboard sits

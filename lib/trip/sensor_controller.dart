@@ -192,7 +192,7 @@ class SensorController extends ChangeNotifier {
   /// the residual threshold) followed by a settled new baseline. By
   /// the time [checkDrift]'s 10 s window would otherwise fire, the
   /// harsh-event detector has already counted several bogus spikes —
-  /// see the 21:36 trip on 2026-05-10 where 12 ?-flagged events fired
+  /// see the beta trip where 12 ?-flagged events fired
   /// before any recalibration.
   ///
   /// Returns true iff a recalibration was triggered. Called from the

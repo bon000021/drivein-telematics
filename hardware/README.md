@@ -55,7 +55,7 @@ strongest-RSSI vehicle picking.
 The sketch places the 16 UUID bytes into the advertisement manually,
 in canonical big-endian order (`DRIVEIN_UUID[]` reads exactly like the
 string the phone shows). No reversing — the old BLEBeacon-helper path
-(which needed a byte-reversed string) was dropped 2026-07-13 because
+(which needed a byte-reversed string) was dropped because
 its behaviour changed between ESP32 core 2.x and 3.x and produced a
 board that powered up but never advertised a valid frame. If you
 change THE UUID, edit `DRIVEIN_UUID[]` in `drivein_beacon.ino` and the

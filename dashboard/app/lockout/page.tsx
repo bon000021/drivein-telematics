@@ -2,9 +2,8 @@
 //
 // Shown to users who have a valid Supabase Auth session but no
 // matching row in `fleet_users` — meaning they were invited but
-// haven't been mapped to a fleet yet. Cold by design (Decision 2c
-// in the planning conversation): no self-service request, no
-// onboarding flow. The user contacts DriveIn out-of-band and we
+// haven't been mapped to a fleet yet. Cold by design: no
+// self-service request, no onboarding flow. The user contacts DriveIn out-of-band and we
 // add them via SQL.
 
 import Link from "next/link";

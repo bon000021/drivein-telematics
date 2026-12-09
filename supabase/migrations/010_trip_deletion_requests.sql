@@ -19,7 +19,8 @@
 --      for compliance + future-tuning analysis.
 --
 -- RLS posture matches the existing trips table:
---   - INSERT: with check (true) — same anon-key threat model as Part 2
+--   - INSERT: with check (true) — same anon-key threat model as the
+--     base schema
 --     trip uploads. Real per-driver JWT is the long-term fix
 --     (Auth Option c in fleet-data-access-model memory), deferred.
 --   - SELECT: drivers see their own requests (by driver_id); fleet

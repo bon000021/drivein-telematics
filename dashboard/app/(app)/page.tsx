@@ -5,13 +5,12 @@
 // every nav). Hands off to OverviewClient which subscribes to
 // SWR for the rolling 30s refetch + tab-focus revalidation.
 //
-// Fleet scoping: a viewer can be in multiple fleets. For M2 we
-// scope to the first one (typical pilot case: one fleet per
-// manager). Fleet-switching UI lands in M6 admin work.
+// Fleet scoping: a viewer can be in multiple fleets. We scope to
+// the first one (typical pilot case: one fleet per manager).
+// Cross-fleet switching is handled by the admin views instead.
 //
 // Admin-only viewer with no fleet membership → we render a "pick a
-// fleet" hint pointing at the future admin overview. They can
-// still see /admin once that page is built (M6).
+// fleet" hint pointing at the admin overview at /admin.
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { loadOverview } from "@/lib/queries/overview";
@@ -27,16 +26,15 @@ export default async function OverviewPage() {
   if (!viewer) return null;
 
   if (viewer.fleets.length === 0) {
-    // Admin with no fleet membership. M6 will land a real
-    // cross-fleet overview here; for now point them at /admin
-    // and the SQL editor.
+    // Admin with no fleet membership. The cross-fleet overview
+    // lives at /admin, so point them there.
     return (
       <div className="p-8 max-w-2xl space-y-2">
         <h1 className="text-2xl font-semibold">Overview</h1>
         <p className="text-muted-foreground text-sm">
           You&apos;re a DriveIn admin with no fleet membership. The
-          cross-fleet overview lands in Milestone 6 — until then,
-          query Supabase directly or add yourself to a fleet via
+          cross-fleet overview lives under Admin. You can also add
+          yourself to a fleet via
           <code className="ml-1 px-1 py-0.5 rounded bg-muted">
             insert into fleet_users
           </code>

@@ -1,5 +1,5 @@
 -- Migration 007 — add optional `email` column to drivers.
--- Decided 2026-05-27 alongside making `phone` a required field on
+-- Decided alongside making `phone` a required field on
 -- the dashboard form. Phone stays the primary contact (required at
 -- the validation level); email is a secondary optional contact for
 -- future workflows (digest emails, delete-my-data confirmations,

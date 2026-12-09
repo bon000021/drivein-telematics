@@ -8,7 +8,7 @@
 //      we'd flash a loading skeleton on every page mount.
 //   2. `refreshInterval` + `revalidateOnFocus` give us the
 //      "polling + refetch when the user returns to the tab"
-//      behaviour from the M2 planning conversation. 30s is the
+//      behaviour we want. 30s is the
 //      sweet spot — fast enough to feel live, slow enough to not
 //      burn Supabase request budget.
 

@@ -18,7 +18,7 @@
 
 -- ── 1. Your beta fleet ──────────────────────────────────────────────────
 -- Fixed UUID matches the placeholder you pasted into the Beta Testing
--- tile during Part 1 verification. Hardcoded so re-runs are stable.
+-- tile during upload verification. Hardcoded so re-runs are stable.
 insert into fleets (id, name)
 values ('00000000-0000-0000-0000-000000000001', 'DriveIn Beta Fleet')
 on conflict (id) do nothing;

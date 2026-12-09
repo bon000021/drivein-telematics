@@ -1,7 +1,7 @@
 -- Migration 009 — admin SELECT-anywhere policies.
 --
 -- DriveIn admins need to read across every fleet (cross-fleet
--- overview + per-fleet drill-down + analytics in M6). Instead of
+-- overview + per-fleet drill-down + analytics). Instead of
 -- mutating every existing fleet-member policy, we add SEPARATE
 -- admin policies. Postgres ORs multiple policies on the same
 -- operation together — so a row is visible if EITHER the

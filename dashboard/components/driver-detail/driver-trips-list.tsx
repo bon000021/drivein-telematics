@@ -1,5 +1,5 @@
 // All trips for this driver in the last 30 days. Click → per-trip
-// detail (Milestone 4). Shows date + duration + distance + score,
+// detail. Shows date + duration + distance + score,
 // score colour-banded.
 
 import Link from "next/link";

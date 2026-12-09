@@ -17,7 +17,7 @@ import android.os.IBinder
 
 /**
  * Media-playback foreground service — the "real music app" version of
- * the One UI Doze keepalive (2026-08-12).
+ * the One UI Doze keepalive.
  *
  * The bare-AudioTrack attempt (a silent loop with no MediaSession and
  * no media FGS type) was still frozen after 1.3 min in the stationary

@@ -1,4 +1,4 @@
--- Migration 002 — Part 2.5 schema extensions.
+-- Migration 002 — schema extensions.
 -- Run this on the LIVE Supabase project (do NOT re-run schema.sql —
 -- that would drop & recreate trips and wipe your data).
 --

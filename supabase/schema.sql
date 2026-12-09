@@ -1,13 +1,13 @@
--- DriveIn fleet pipeline — Part 2 schema.
+-- DriveIn fleet pipeline — base schema.
 -- Run this in the Supabase SQL Editor on a fresh project.
 -- See supabase/SETUP.md for the click-by-click guide.
 --
--- Idempotent-ish: drops the verification `trips` table from Part 1 if
+-- Idempotent-ish: drops the earlier verification `trips` table if
 -- it exists, then creates everything fresh. Safe to re-run during dev.
 -- DO NOT re-run on a production project — `drop table cascade` wipes
 -- real data.
 
--- ── Cleanup: Part 1's verification table (no real data) ──────────────────
+-- ── Cleanup: the earlier verification table (no real data) ────────────
 drop table if exists trips cascade;
 
 -- ── 1. fleets ────────────────────────────────────────────────────────────
@@ -28,7 +28,7 @@ create table if not exists drivers (
   fleet_id uuid not null references fleets(id) on delete cascade,
   name text not null,
   -- Primary contact. Required at the dashboard-form / server-action
-  -- level (validated 2026-05-27). Column stays nullable in the
+  -- level (validated against beta data). Column stays nullable in the
   -- schema so old seeded rows aren't invalidated — tighten to
   -- NOT NULL in a future migration once every active row has a
   -- value.

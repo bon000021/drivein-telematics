@@ -22,7 +22,7 @@
          justification at publish time (trip recording needs the
          whitelist to survive Doze). Sideloaded pilot APKs unaffected. -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
-    <!-- Vehicle beacons (restored 2026-07-13, runtime toggle default
+    <!-- Vehicle beacons (restored; runtime toggle default
          OFF). BLE scan declared neverForLocation because beacons
          signal vehicle PRESENCE, not positioning; keeps the permission
          unlinked from location in Play review. Legacy pair covers
@@ -38,10 +38,10 @@
         android:maxSdkVersion="30"/>
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"
         android:maxSdkVersion="30"/>
-    <!-- Companion Device Manager (2026-07-13): pairing the app with
+    <!-- Companion Device Manager: pairing the app with
          the in-vehicle DriveIn beacon grants smartwatch-class
          background exemptions — the One UI Doze-kill countermeasure
-         (decisive drive 2026-07-13 proved every standard exemption is
+         (a decisive test drive proved every standard exemption is
          ignored). RUN_IN_BACKGROUND + USE_DATA_IN_BACKGROUND are
          install-time (normal) permissions that take effect once a CDM
          association exists; OBSERVE_COMPANION_DEVICE_PRESENCE lets the

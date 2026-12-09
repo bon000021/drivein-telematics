@@ -437,10 +437,10 @@ class TripEngine extends ChangeNotifier {
   bool _weatherFetchInitiated = false;
 
   /// Per-condition multiplier applied to event / speeding / crash
-  /// deductions. **Disabled 2026-05-28: all conditions are 1.0.**
+  /// deductions. **Disabled: all conditions are 1.0.**
   ///
   /// Why: OpenMeteo's point-in-time precipitation report is unreliable
-  /// at city granularity — a 2026-05-28 evening trip was tagged "rain"
+  /// at city granularity — an evening trip was tagged "rain"
   /// when the user encountered none, which had been silently lowering
   /// the score (rain multiplier > 1.0 increases deductions). False
   /// positives like this introduce unfair across-trip variance that we
@@ -485,7 +485,7 @@ class TripEngine extends ChangeNotifier {
   /// this, an end-of-trip phone-handling shock (setting the phone
   /// down, with the car already stopped) registers as a crash and
   /// loses 20 points — exactly the bug observed in the 21:36 trip on
-  /// 2026-05-10 (CSV row 86133, full -20 with no '?' suffix because
+  /// one beta trip (CSV row 86133, full -20 with no '?' suffix because
   /// the gravity EMA had converged on a post-reorientation baseline).
   /// A real rear-end-while-stopped at a red light is still caught by
   /// the window — the car was moving seconds before impact. Set on
@@ -506,7 +506,7 @@ class TripEngine extends ChangeNotifier {
   /// drop to 0 within 1-2 s can't be explained by any normal driving
   /// behavior, so this is also the floor where post-event confirmation
   /// becomes meaningful. Closes the trip-1 false-CRASH at 8 km/h on
-  /// 2026-05-14 (pothole misclassified as a collision).
+  /// field testing (pothole misclassified as a collision).
   static const double _crashMinSpeedKmh = 30.0;
 
   /// Residual-magnitude threshold (m/s²) for a single sample to count
@@ -635,7 +635,7 @@ class TripEngine extends ChangeNotifier {
   /// physically produce this density of harsh events at one location;
   /// a tight cluster is the signature of phone handling, a calibration
   /// glitch, or a mount-shift burst (one of which produced the 12-event
-  /// BRAKE1? burst at trip 2026-05-18 10:28 min 18.4).
+  /// BRAKE1? burst in one beta trip at min 18.4).
   static const int _clusterMinSize = 3;
 
   /// Spatial radius (meters) for the cluster filter. 50 m is generous
@@ -714,11 +714,11 @@ class TripEngine extends ChangeNotifier {
     // geolocator foreground service has its own wake lock that keeps
     // its GPS stream alive, but sensors_plus accel/gyro callbacks ride
     // on the main isolate and silently pause under Android Doze when
-    // the screen turns off — beta CSVs 2026-05-14 / 2026-05-15 showed
+    // the screen turns off — the beta CSVs showed
     // 10-75 s sensor gaps mid-trip with identical pre/post GPS speeds,
     // the classic Doze signature. Released in [stop] / [dispose].
     //
-    // 2026-05-20: switched from wakelock_plus (which kept the SCREEN
+    // Switched from wakelock_plus (which kept the SCREEN
     // awake — burning battery and ignoring system screen-off) to a
     // native PARTIAL_WAKE_LOCK that keeps only the CPU awake. The
     // screen now dims and sleeps per the device's normal timeout while
@@ -728,7 +728,7 @@ class TripEngine extends ChangeNotifier {
 
     final startHour = DateTime.now().hour;
     var ctx = contextForHour(startHour);
-    // 2026-05-28: collapse Rush Hour to Normal in the live engine. The
+    // Collapse Rush Hour to Normal in the live engine. The
     // clock-time heuristic (8-10 / 17-20) fires on weekends and holidays
     // when traffic is light, and misses off-window jams — same fairness
     // problem we just muted on weather. Until we wire a real congestion
@@ -1298,7 +1298,7 @@ class TripEngine extends ChangeNotifier {
     // over limit" produce visibly different effective deductions
     // instead of both clamping to -30. With defaults (tier1=20,
     // tier2=35, hard=55) the curve is full-rate up to 20 raw, half-rate
-    // 20-35, quarter-rate above 35, hard ceiling 55. Both 2026-05-21
+    // 20-35, quarter-rate above 35, hard ceiling 55. Both
     // beta trips hit the flat 30 cap; under this curve their speeding
     // deduction drops to ~25-27 (roughly +3-5 pts of score). See
     // [applySpeedingSoftCap] for the full curve documentation.
@@ -1363,7 +1363,7 @@ class TripEngine extends ChangeNotifier {
     // excluded here. Without this, a phone reorientation mid-trip
     // produces a 3 s burst of bogus events that the live engine
     // already distrusts but that nevertheless cratered this sub-score
-    // — see the 21:36 trip on 2026-05-10 where ~12 ?-flagged events
+    // — see the beta trip where ~12 ?-flagged events
     // alone took 48 points off smoothness.
     final int smoothness =
         (100 - 4 * (finalBrakingHC + finalAccelHC + finalTurnsHC))
@@ -1596,7 +1596,7 @@ class TripEngine extends ChangeNotifier {
               .toList(),
     );
 
-    // Fleet pipeline (Part 1): enqueue a summary payload for the
+    // Fleet pipeline: enqueue a summary payload for the
     // backend uploader. Fire-and-forget — never block the summary
     // screen on this. The worker drains the queue in the background
     // and survives offline / app-restart windows via SQLite. Skipped
@@ -1864,7 +1864,7 @@ class TripEngine extends ChangeNotifier {
   /// dashboard alone shouldn't count. Suppressed entirely below 25 km/h
   /// because intersection turns, U-turns, and parking-lot maneuvers
   /// trip the gyro all the time without representing safety-relevant
-  /// driver behaviour. Raised from 15 → 25 km/h on 2026-05-17 after
+  /// driver behaviour. Raised from 15 → 25 km/h after
   /// the 13:41 beta trip logged 5 TURN1 events of which 4 were urban
   /// intersection turns at 17-27 km/h (only the 53 km/h cornering was
   /// a real sharp turn). Lateral g-force from cornering is what
@@ -2066,7 +2066,7 @@ class TripEngine extends ChangeNotifier {
   ///     (the leading edge of a reorientation that fires before the
   ///     low-conf flag latches).
   ///
-  /// Verified against beta history 2026-05-18: all 4 known clusters
+  /// Verified against beta history: all 4 known clusters
   /// in the data (2 low-conf, 1 mixed, 1 small high-conf) correctly
   /// filtered; the clean 13:41 trip (8 events, all dispersed) has
   /// zero cluster matches.
@@ -2170,7 +2170,7 @@ class TripEngine extends ChangeNotifier {
   static const double _reEvalQuietAccelMagTolerance = 1.5;
 
   /// Post-trip re-evaluation of low-confidence events. Layered logic
-  /// per the user-agreed plan (2026-05-20 session):
+  /// per the agreed plan:
   ///
   ///   1. **Matching post-event calibration commit.** For each low-conf
   ///      event, walk forward through [_calibrationCommits] looking for
@@ -2516,7 +2516,7 @@ class TripEngine extends ChangeNotifier {
       // they are aware their phone is being moved and don't need to
       // hear "hard brake!" cues for it. Counts and CSV stamps still
       // fire so the trip-end phantom filter can evaluate them. Closes
-      // the 12-voice-cue burst observed on the 2026-05-18 10:28 trip
+      // the 12-voice-cue burst observed in one beta trip
       // when the driver moved the phone from flat to vertical mid-drive.
       if (brakeSev > 0) {
         harshBrakingCount++;

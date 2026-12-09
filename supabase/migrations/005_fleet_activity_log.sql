@@ -3,11 +3,11 @@
 -- policy, create-table-if-not-exists for the table).
 --
 -- Per-fleet append-only audit log of every state-changing action.
--- Every M5 mutation (driver add/edit/delete, CSV exports, future
+-- Every mutation (driver add/edit/delete, CSV exports,
 -- deletion-request approvals, DriveIn admin cross-fleet reads)
 -- writes one row here.
 --
--- Read-side: ADMIN-ONLY (decided 2026-05-27). DriveIn support sees
+-- Read-side: ADMIN-ONLY. DriveIn support sees
 -- the log across every fleet. Fleet managers do NOT see their own
 -- fleet's log — if they want to know "who did what", they ask
 -- support and we tell them. Trade-off vs the original "peer
@@ -15,7 +15,7 @@
 --   * Simpler trust story for pilot — DriveIn is the audit authority
 --   * Less self-service for fleets (friction OK at 1-3 fleet scale)
 --   * No /settings/activity page in the fleet manager UI (moved
---     to DriveIn admin section in M6)
+--     to the DriveIn admin section instead)
 --
 -- Write-side: fleet managers + admins can both INSERT — the helper
 -- writes audit rows as part of every mutation. Fleet managers
@@ -68,7 +68,7 @@ drop policy if exists "fleet members can read their activity log" on fleet_activ
 
 -- READ: DriveIn admins only. Support team is the single read
 -- authority across every fleet; fleet managers do NOT see their
--- own log (by design — decided 2026-05-27).
+-- own log (by design).
 drop policy if exists "admins can read all activity logs" on fleet_activity_log;
 create policy "admins can read all activity logs"
   on fleet_activity_log for select

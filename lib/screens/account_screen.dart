@@ -765,9 +765,6 @@ class _AccountScreenState extends State<AccountScreen> {
               ],
               const SizedBox(height: 2),
               // WhatsApp trip summary preference
-              // TODO(whatsapp-business): When the WhatsApp Business API is
-              // ready, read this preference after each trip and trigger a
-              // message from the DriveIn business account to the user.
               if (!kPilotMode)
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -799,7 +796,7 @@ class _AccountScreenState extends State<AccountScreen> {
               const SizedBox(height: 28),
 
               // ── Beta Testing ────────────────────────────────────────────
-              // Hidden on Play-installed builds (2026-07-05 hardening):
+              // Hidden on Play-installed builds (store hardening):
               // the screen exposes a fleet-id override, manual queue
               // flush, and raw CSV export — dev tools, not driver
               // features. Sideloaded builds (installer != play) keep it

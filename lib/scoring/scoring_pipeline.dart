@@ -86,7 +86,7 @@ class TripInput {
 }
 
 /// One detected harsh event. `peakG` is the axis reading that tripped the
-/// threshold — the integration point for Phase 1 severity-weighted
+/// threshold — the integration point for severity-weighted
 /// scoring. Today all events contribute the same base deduction; later
 /// this will be scaled by how far past the threshold they were.
 class DetectedEvent {

@@ -1,6 +1,6 @@
 // Per-fleet admin drill-down — see any fleet's Overview "as if
 // you were that fleet's manager". Reuses the existing OverviewClient
-// from M2 since the admin RLS bypass policies (migration 009) make
+// from the fleet overview, since the admin RLS bypass policies (migration 009) make
 // the same data queries return the requested fleet's rows.
 //
 // The header makes clear this is the admin view (no risk of

@@ -35,7 +35,7 @@ if (keystorePropertiesFile.exists()) {
 val mapsApiKey: String = run {
     val secretsFile = file("../../lib/core/secrets.dart")
     if (!secretsFile.exists()) return@run "MISSING_API_KEY"
-    // Post-rotation (2026-07-06): the manifest gets the Android-app-
+    // Post-rotation: the manifest gets the Android-app-
     // restricted SDK key only. The REST key never touches the manifest.
     val match = Regex("""kGoogleMapsSdkKey\s*=\s*['"]([^'"]+)['"]""")
         .find(secretsFile.readText())
@@ -59,7 +59,7 @@ android {
 
     defaultConfig {
         // Production package name (was com.example.drivescore — the
-        // Flutter template default, renamed 2026-06-04 because
+        // Flutter template default, renamed because
         // Samsung One UI was filtering "com.example.*" out of the
         // Never-sleeping apps Add sheet, blocking the OEM kill-list
         // step. New name follows the iOS-style "app.<brand>.<product>"

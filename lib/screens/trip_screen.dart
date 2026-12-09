@@ -212,7 +212,7 @@ class _TripScreenState extends State<TripScreen>
     // constructed and zero beacon code executes (the acceptance
     // criterion). Scan-mode policy documented in beacon_scanner.dart.
     // kBeaconInBuild compiles the whole hookup out of release builds
-    // until the in-car Phase 1 check happens.
+    // until the in-car beacon check happens.
     if (kBeaconInBuild) {
       SharedPreferences.getInstance().then((prefs) {
         if (!mounted) return;

@@ -4,7 +4,7 @@
 // dashboard), so the manager sees a real name and a callable number
 // instead of placeholders.
 //
-// 2026-07-06: the role-picker (individual / rideshare / fleet driver /
+// The role-picker (individual / rideshare / fleet driver /
 // manager / insurance) was removed for the pilot — every pilot user is
 // a fleet driver, and the role never drove any behaviour. Re-add when
 // the product actually branches on it.

@@ -5,7 +5,7 @@
 // Why magic link (and not password): cuts setup friction for fleet
 // managers, eliminates "forgot password" support tickets, and uses
 // the same email each manager already gave you. Supabase project
-// has signups DISABLED globally (per Decision 2c), so the only way
+// has signups DISABLED globally, so the only way
 // an account exists is via Authentication → Users → Invite. This
 // form silently no-ops on bogus emails — anyone who lands here
 // without an invite will type their email, see the "check your
@@ -50,8 +50,8 @@ export default function LoginPage() {
         // The /auth/callback route exchanges the code for a session
         // cookie, then redirects into the protected app.
         emailRedirectTo: `${window.location.origin}/auth/callback`,
-        // Public sign-ups are disabled at the Supabase project level
-        // (Decision 2c). Sending `shouldCreateUser: false` is
+        // Public sign-ups are disabled at the Supabase project
+        // level. Sending `shouldCreateUser: false` is
         // belt-and-suspenders so a misconfigured project can't
         // accidentally start letting strangers in.
         shouldCreateUser: false,

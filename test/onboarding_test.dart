@@ -1,5 +1,5 @@
 // Covers the first-launch onboarding flow. The standalone
-// RegistrationScreen was removed 2026-07-13 (name + phone moved into
+// RegistrationScreen was removed (name + phone moved into
 // the fleet-join gate's one-window form), so the flow is now:
 // Language → Intro cinematic → CityZoom → MainShell. These tests pin
 // that contract.

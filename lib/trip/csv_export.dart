@@ -48,9 +48,9 @@ const double _kGapDisplacementThresholdM = 200.0;
 /// legitimate parking stop) when EITHER:
 ///   1. either endpoint speed is > 5 km/h (OR-of-speeds — a gap that
 ///      ends at a destination has post-speed 0 but is still real loss;
-///      2026-06-04 fix), OR
-///   2. GPS displacement across the gap exceeds 200 m (2026-07-05 fix:
-///      the 2026-07-04 drive froze while momentarily stopped and woke
+///      fix), OR
+///   2. GPS displacement across the gap exceeds 200 m (later fix:
+///      one test drive froze while momentarily stopped and woke
 ///      after parking — speed 0 on BOTH sides — yet covered 9.2 km in
 ///      the gap. Speeds alone can't see a standstill-bracketed freeze;
 ///      displacement can.)
@@ -213,7 +213,7 @@ Future<String?> writeTripCsv({
     if (beaconFleetId != null && beaconVehicleId != null) {
       sb.writeln('# vehicle fleet=$beaconFleetId vehicle=$beaconVehicleId');
     }
-    // Six debug columns appended on 2026-05-17 so offline replay can
+    // Six debug columns appended so offline replay can
     // see what the engine actually used per sample:
     //   lat, lng         — GPS position (unlocks OSM-provider replay)
     //   gps_heading      — course-over-ground for turn corroboration

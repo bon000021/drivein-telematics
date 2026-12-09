@@ -12,7 +12,7 @@ class LanguageSelectionScreen extends StatelessWidget {
   const LanguageSelectionScreen({super.key});
 
   // Straight to the cinematic — the standalone registration screen was
-  // removed from the flow (2026-07-13) because the fleet-join gate now
+  // removed from the flow because the fleet-join gate now
   // collects name + phone + code in one window; asking twice was
   // redundant.
   Future<void> _pick(BuildContext context, AppLanguage lang) async {

@@ -2,12 +2,12 @@
 // sight, decide which vehicle this phone is in. No BLE dependencies —
 // unit-tested in test/beacon/vehicle_binder_test.dart.
 //
-// Heuristic (Phase 1, documented in the beacon spec): strongest RSSI
+// Heuristic (see hardware/README.md): strongest RSSI
 // wins. The nearest beacon is almost always the vehicle you're
 // sitting in; through-dashboard attenuation between two adjacent cars
 // is typically >10 dB, comfortably above per-advert jitter once
 // smoothed. The beacon debug screen exists precisely to gather
-// real-world RSSI-gap data before Phase 2 trusts this harder.
+// real-world RSSI-gap data before anything trusts this harder.
 
 class BeaconSighting {
   final int fleetId; // iBeacon Major

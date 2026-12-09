@@ -84,7 +84,7 @@ class JoinFleetScreen extends StatefulWidget {
 class _JoinFleetScreenState extends State<JoinFleetScreen> {
   final _controller = TextEditingController();
   final _inviteController = TextEditingController();
-  // One-window onboarding (2026-07-12): name, phone (country code +
+  // One-window onboarding: name, phone (country code +
   // strictly-10-digit number), and fleet code together, in that
   // order. Prefilled from prefs when the onboarding registration
   // screen already collected them.

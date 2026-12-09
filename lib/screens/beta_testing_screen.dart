@@ -335,7 +335,7 @@ class _BetaTestingScreenState extends State<BetaTestingScreen> {
           : Column(
               children: [
                 _advancedScoringTile(),
-                // Compiled out until the in-car Phase 1 beacon check —
+                // Compiled out until the in-car beacon check —
                 // see kBeaconInBuild in core/flags.dart.
                 if (kBeaconInBuild) _beaconPrototypeTile(),
                 _fleetIdentityTile(),
@@ -546,7 +546,7 @@ class _BetaTestingScreenState extends State<BetaTestingScreen> {
   // When ON: TripScreen runs a foreground low-power scan for DriveIn
   // vehicle beacons and binds the strongest one into the trip record +
   // CSV header. The debug view shows every visible DriveIn beacon with
-  // live smoothed RSSI — the data-gathering surface for the Phase 2
+  // live smoothed RSSI — the data-gathering surface for the
   // disambiguation heuristic. Toggle OFF → zero beacon code executes.
   Widget _beaconPrototypeTile() {
     return Container(

@@ -30,7 +30,7 @@ dashboard for fleet managers to see their drivers' scores and trips
    `/login` since you have no session yet.
 
 5. **Sign in.** You need to have been invited via Supabase
-   Authentication → Users → Invite (Decision 2c: signups disabled
+   Authentication → Users → Invite (signups are disabled
    globally). After clicking the magic-link email, you'll land on
    `/lockout` unless you're in `fleet_users` for a fleet OR in
    `drivein_admins`.
@@ -63,75 +63,57 @@ that every protected page reads.
 ```
 dashboard/
 ├── app/
-│   ├── (app)/                # protected route group
-│   │   ├── layout.tsx        # auth gate + AppShell wrap
-│   │   ├── page.tsx          # / — Overview (placeholder, M2)
-│   │   ├── drivers/page.tsx  # /drivers (placeholder, M5)
-│   │   └── admin/page.tsx    # /admin (placeholder, M6)
-│   ├── auth/
-│   │   ├── callback/route.ts # magic-link code → session cookie
-│   │   └── signout/route.ts  # clear session + redirect
-│   ├── login/page.tsx        # magic-link form
-│   ├── lockout/page.tsx      # authed but no fleet membership
-│   ├── globals.css           # Tailwind v4 + shadcn tokens
-│   └── layout.tsx            # html/body shell, Inter font
+│   ├── (app)/                  # protected route group
+│   │   ├── layout.tsx          # auth gate + AppShell wrap
+│   │   ├── page.tsx            # / — fleet overview
+│   │   ├── drivers/            # driver list, driver detail, per-trip detail
+│   │   ├── requests/           # driver trip-deletion requests
+│   │   └── admin/              # cross-fleet overview, activity log, analytics
+│   ├── api/                    # active-trips poll + CSV trip export
+│   ├── auth/                   # magic-link callback + signout
+│   ├── login/, lockout/        # sign-in, and authed-but-no-fleet
+│   ├── privacy/, contact/, delete-data/   # public policy pages
+│   ├── globals.css             # Tailwind v4 + shadcn tokens
+│   └── layout.tsx              # html/body shell, Inter font
 ├── components/
-│   ├── app-shell.tsx         # header + sidebar
-│   └── ui/                   # shadcn components
+│   ├── overview/               # KPI tiles, driver table, recent trips, export
+│   ├── driver-detail/          # score chart, trip list, insights, exclusions
+│   ├── trip-detail/            # route map, event list, score header, stats
+│   ├── drivers/                # create / edit / invite / delete dialogs
+│   ├── admin/                  # analytics charts
+│   ├── app-shell.tsx           # header + sidebar
+│   └── ui/                     # shadcn components
 ├── lib/
-│   ├── auth/viewer.ts        # request-cached viewer loader
-│   ├── supabase/
-│   │   ├── client.ts         # browser client
-│   │   ├── server.ts         # server-component client
-│   │   └── proxy.ts          # proxy.ts request helper
-│   └── utils.ts              # cn() class-name helper
-├── proxy.ts                  # Next.js 16 proxy (session refresh + gate)
-├── components.json           # shadcn config
-└── .env.local                # gitignored — Supabase URL + anon key
+│   ├── auth/viewer.ts          # request-cached viewer loader
+│   ├── queries/                # read paths (overview, driver, trip, admin, audit)
+│   ├── actions/                # server actions (drivers, invites, exclusions)
+│   ├── intelligence/           # trends + deletion triage, ported from the app
+│   ├── audit.ts, csv.ts, polyline.ts, scoring.ts
+│   └── supabase/               # browser, server and proxy clients
+├── proxy.ts                    # Next.js 16 proxy (session refresh + gate)
+├── components.json             # shadcn config
+└── .env.local.example          # template — copy to .env.local (gitignored)
 ```
 
-## What ships in Milestone 1
+## What is implemented
 
-- Auth: magic-link sign-in, callback handler, sign-out, session
+- **Auth.** Magic-link sign-in, callback handler, sign-out, session
   refresh on every request, route-level redirects.
-- Access control: lockout for users without fleet membership;
-  admin sidebar item gated by `drivein_admins` table.
-- App shell: header (DriveIn wordmark, fleet name, email, logout)
-  + sidebar (Overview, Drivers, Admin) + main slot.
-- Placeholder pages for the three nav items.
+- **Access control.** Lockout for users without fleet membership;
+  admin surfaces gated by the `drivein_admins` table.
+- **Fleet overview.** KPI tiles, a driver table sorted riskiest-first,
+  a recent-trips panel, a live active-trip banner, and CSV export.
+- **Driver detail.** Score chart over time, trip list, coaching
+  insights from `lib/intelligence/trends.ts`, and excluded trips.
+- **Per-trip detail.** Route map drawn from the uploaded polyline,
+  harsh-event list, score header and trip stats.
+- **Driver management.** Create, edit, invite and soft-delete, with
+  every state-changing action written to an append-only audit log.
+- **Trip exclusion.** Managers soft-exclude a trip. Drivers request
+  deletion from the phone and managers approve or reject, with an
+  automatic triage recommendation from `lib/intelligence/`.
+- **Admin.** Cross-fleet overview, per-fleet drill-down, activity log
+  and analytics.
 
-Functional dashboard content lands in M2 onwards. See
-[`../prompts/fleet_pipeline.md`](../prompts/fleet_pipeline.md) for
-the full plan.
-
-## Server-side setup that has to happen before login works
-
-1. **Run `supabase/migrations/003_drivein_admins.sql`** (parent
-   repo) on your Supabase project.
-2. **Disable public sign-ups** in Supabase: Authentication →
-   Providers → Email → uncheck "Allow new users to sign up". (May
-   already be done.)
-3. **Invite yourself** via Authentication → Users → Invite. Open
-   the magic link in your email.
-4. **Grab your User UID** from Authentication → Users → click your
-   row.
-5. **Map yourself as an admin and fleet member.** In SQL Editor:
-   ```sql
-   insert into drivein_admins (user_id)
-   values ('<your-user-uid>')
-   on conflict (user_id) do nothing;
-
-   -- Also map yourself to the existing beta fleet so you see fleet
-   -- views (not just admin views).
-   insert into fleet_users (user_id, fleet_id, role)
-   values ('<your-user-uid>',
-           '00000000-0000-0000-0000-000000000001',
-           'manager')
-   on conflict (user_id, fleet_id) do nothing;
-   ```
-
-Then `npm run dev`, sign in, and you're in.
-
-## Deploy
-
-See [DEPLOY.md](DEPLOY.md).
+The score shown for a trip is computed on the phone and uploaded; the
+dashboard never re-scores. See the root README for how scoring works.

@@ -11,7 +11,7 @@
 // (same BEACON_MAJOR = same test fleet). See hardware/README.md for
 // step-by-step Arduino IDE instructions.
 //
-// 2026-07-13 REWRITE: the manufacturer payload is now assembled BYTE
+// REWRITE: the manufacturer payload is now assembled BYTE
 // BY BYTE and handed to setManufacturerData() directly, instead of
 // going through the BLEBeacon helper. The helper's behaviour shifted
 // between ESP32 Arduino core 2.x and 3.x and produced a beacon that

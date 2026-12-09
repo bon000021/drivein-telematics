@@ -51,7 +51,7 @@ dependencies:
   http: ^1.2.0
   flutter_polyline_points: ^2.1.0
   flutter_compass: ^0.8.1
-  # Fleet pipeline (Part 1 — upload queue).
+  # Fleet pipeline (upload queue).
   # - connectivity_plus: gate the worker so we don't burn battery POSTing
   #   while offline. The queue survives offline windows either way; this
   #   just avoids the predictable failure.
@@ -84,7 +84,7 @@ dependencies:
   # returns, runs UploadWorker.runOnce(), exits. iOS support exists
   # but is best-effort (BGTaskScheduler is not as reliable as Android).
   workmanager: ^0.9.0+3
-  # Note (2026-05-20): wakelock_plus was previously listed here. It was
+  # Note: wakelock_plus was previously listed here. It was
   # removed because it kept the SCREEN awake as a side-effect to prevent
   # Doze — burning battery and ignoring the device's screen-off setting.
   # Replaced with a native PARTIAL_WAKE_LOCK via MethodChannel

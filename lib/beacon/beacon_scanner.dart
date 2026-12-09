@@ -1,6 +1,6 @@
 // Foreground BLE scanner for DriveIn vehicle beacons.
 //
-// SCAN-MODE POLICY (the battery contract from the beacon spec):
+// SCAN-MODE POLICY (the battery contract, see hardware/README.md):
 //   - Scans run ONLY while a UI surface that needs them is mounted
 //     (TripScreen with the beacon toggle ON, or the beacon debug
 //     screen) — never in the background, never outside those.

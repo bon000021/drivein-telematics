@@ -35,7 +35,7 @@ class ScoringConfig {
   // applies a speeding deduction tick).
   final int speedingSecondsPerEvent;
 
-  /// **Deprecated** as of 2026-05-21. Kept for backwards-compat with the
+  /// **Deprecated.** Kept for backwards-compat with the
   /// `lib/scoring/scoring_pipeline.dart` parallel harness, which still
   /// uses a flat cap. TripEngine's live scoring uses the soft-cap curve
   /// defined by [speedingSoftCapTier1] / [speedingSoftCapTier2] /
@@ -64,7 +64,7 @@ class ScoringConfig {
   /// scoring comes from real data vs. defaults.
   final Map<String, int> roadClassSpeedDefaultsKmh;
 
-  // ── Vehicle-class tunables (added 2026-05-26) ─────────────────────────
+  // ── Vehicle-class tunables ──────────────────────────────────────
   // Per-vehicle-class profiles use these to differentiate scoring for
   // cars vs auto-rickshaws vs school vans vs buses.
 
@@ -122,13 +122,13 @@ class ScoringConfig {
     this.maxSpeedingDeductionPerTrip = 30,
     this.speedingSoftCapTier1 = 20,
     this.speedingSoftCapTier2 = 35,
-    // 2026-05-25: temporarily lowered from 55 to 15 while we gather
+    // Temporarily lowered from 55 to 15 while we gather
     // real-world data on "what does average urban speeding look like"
     // across our beta users' actual routes. OSM tends to mark every
     // road conservatively (40 km/h on roads where 55 is the de-facto
     // norm), so the +20 tolerance buffer + this gentle ceiling absorb
     // OSM's strictness until we can swap in a flow-data overlay
-    // (Phase 2). Easy to revert: this single constant.
+    // Easy to revert: this single constant.
     this.speedingHardCap = 15,
     this.roadClassSpeedDefaultsKmh = const {
       'motorway': 100,
@@ -148,7 +148,7 @@ class ScoringConfig {
     },
     // Per-class defaults match the historical TripEngine private
     // constants — keeps the default profile (car) bit-identical to
-    // pre-2026-05-26 scoring.
+    // earlier scoring.
     this.harshEventSensitivity = 1.0,
     this.speedLimitFallbackKmh = 80,
     this.highwayFallbackKmh = 120,
@@ -296,8 +296,8 @@ int applySpeedingSoftCap(
 ///
 /// Uses *sample* standard deviation (Bessel's correction, divisor n-1)
 /// rather than population stddev. This is what an actuary expects when
-/// we pitch insurers: we're treating the recent history as a sample of
-/// the driver's underlying behaviour, not the whole population of trips
+/// an actuary would expect: the recent history is a sample of the
+/// driver's underlying behaviour, not the whole population of trips
 /// they will ever take.
 int consistencyScoreFromHistory(
   List<int> recentScores, [
@@ -366,7 +366,7 @@ const Map<String, Map<String, String>> _feedbackStrings = {
             'you\'ll need fewer hard corrections.',
   },
   'hi': {
-    // TODO: Hindi translations. Keys must mirror the 'en' map above.
+    // Hindi translations pending. Keys must mirror the 'en' map above.
     // Missing keys fall through to English at render time.
   },
 };

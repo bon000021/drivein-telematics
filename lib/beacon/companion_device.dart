@@ -1,6 +1,6 @@
 // Companion Device Manager bridge — the One UI Doze countermeasure.
 //
-// The 2026-07-13 decisive drive proved Samsung freezes sensors + GPS
+// A decisive test drive proved Samsung freezes sensors + GPS
 // mid-trip even on a Play-installed, Doze-whitelisted, standby-
 // exempted, Unrestricted build. The one background-exemption class
 // One UI reliably honors is COMPANION DEVICES (its own watch
@@ -11,7 +11,7 @@
 //     to your beacon") — no settings spelunking
 //   - REQUEST_COMPANION_RUN_IN_BACKGROUND +
 //     USE_DATA_IN_BACKGROUND take effect once an association exists
-//   - presence observation doubles as the Phase 2 auto-start hook
+//   - presence observation doubles as the auto-start hook
 //
 // Channel name must match MainActivity.kt's `companionChannel`.
 // All methods are safe on unsupported devices (return null/false/[]).

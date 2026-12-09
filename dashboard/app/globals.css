@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Light theme — matches the dashboard product spec.
+  /* Light theme — matches the phone app's palette.
      Saffron accent (#FF9500) matches the phone app's brandSaffron
      so the fleet manager + driver views feel like one product. */
   --background: 0 0% 100%;

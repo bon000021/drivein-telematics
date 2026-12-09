@@ -71,7 +71,7 @@ Expected output: "Success. No rows returned."
 Verify: Table Editor → you should see **fleets**, **drivers**,
 **trips**, **fleet_users** in the left sidebar.
 
-> ⚠️ This `drops` the verification `trips` table from Part 1 if it
+> NOTE: This `drops` the earlier verification `trips` table if it
 > exists, then creates everything fresh. Re-running on production
 > would wipe real data — only re-run during dev / when migrating.
 
@@ -117,7 +117,7 @@ your phone's driver_id doesn't match what's in `drivers` — go back to
 step 6 with the correct value, or `update drivers set id = '...'` to
 the right UUID.
 
-## 8. (Optional now, required for Part 3) Make yourself a fleet manager
+## 8. (Optional now, required for the dashboard) Make yourself a fleet manager
 
 To preview the dashboard later:
 
@@ -127,7 +127,7 @@ To preview the dashboard later:
 4. Edit `supabase/seed.sql` → uncomment the `fleet_users` insert at
    the bottom → paste your User UID → run.
 
-After this, when the dashboard ships (Part 3), you log in with the
+After this you log in to the dashboard with the
 same email magic link and you'll see this fleet's data.
 
 ---
@@ -145,5 +145,5 @@ same email magic link and you'll see this fleet's data.
   Studio (Database → Tables → "Generate types") against `schema.sql`.
   If they diverge, fold the changes back into the file and commit.
 - **Backups:** Supabase free tier does daily backups automatically.
-  For piloting that's enough; for paying customers we'd configure
+  For piloting that's enough; a production deployment would add
   point-in-time recovery and a separate off-platform snapshot job.

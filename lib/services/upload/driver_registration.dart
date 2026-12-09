@@ -102,7 +102,7 @@ Future<SelfRegisterOutcome> selfRegisterDriver() async {
     // `on_conflict=id` + `resolution=ignore-duplicates`. That variant
     // internally reads the row back, which needs SELECT rights anon
     // doesn't have, so it 401s with an RLS violation on EVERY device
-    // (discovered 2026-07-12; self-registration had never actually
+    // (self-registration had never actually
     // worked). A duplicate-key 409 means the row already exists
     // (previous install / manager pre-created) — that IS success.
     final url = Uri.parse('${_normalizedSupabaseBase()}/rest/v1/drivers');

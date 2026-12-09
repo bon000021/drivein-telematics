@@ -40,7 +40,7 @@ class MainActivity : FlutterActivity() {
     private val wakeLockChannel = "drivein/cpu_wake_lock"
     private var cpuWakeLock: PowerManager.WakeLock? = null
 
-    // Media-playback keepalive (2026-08-12): the One UI Doze
+    // Media-playback keepalive: the One UI Doze
     // countermeasure. Every "prevent the freeze" lever that relies on
     // the OS respecting an exemption has failed on this hardware (all
     // battery whitelists, Play install, CDM association, and a bare
@@ -63,7 +63,7 @@ class MainActivity : FlutterActivity() {
     // in-vehicle DriveIn beacon puts it in the same background-
     // exemption class as smartwatch companion apps, which One UI
     // honors (its own wearable ecosystem depends on it). This is the
-    // countermeasure to the 2026-07-13 decisive-drive finding that
+    // countermeasure to the decisive-drive finding that
     // One UI freezes fully-exempted Play installs mid-trip.
     private val companionChannel = "drivein/companion_device"
     private var pendingAssociationResult: MethodChannel.Result? = null
@@ -533,7 +533,7 @@ class MainActivity : FlutterActivity() {
     /// fails to release (typical trips are 20-60 min). Without this the
     /// sensors_plus Dart isolate gets suspended by Doze when the screen
     /// turns off, producing the 10-75 s sensor gaps that plagued the
-    /// pre-2026-05-17 beta CSVs.
+    /// earlier beta CSVs.
     private fun acquireCpuWakeLock() {
         startSilentAudio() // keep the process out of the frozen cgroup
         if (cpuWakeLock?.isHeld == true) return

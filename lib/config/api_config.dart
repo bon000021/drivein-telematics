@@ -18,7 +18,7 @@ class ApiConfig {
 
   // ── Overpass (OSM speed limits) ───────────────────────────────────────────
   static const String overpassEndpoint = 'https://overpass-api.de/api/interpreter';
-  // 6 s, bumped from 4 s on 2026-05-17 after first-trip cold cache lookups
+  // 6 s, bumped from 4 s after first-trip cold cache lookups
   // on mobile networks were timing out. Per-point lookups happen async off
   // the GPS stream so the trip itself isn't blocked, but a faster timeout
   // means more null returns (= more falls to the engine's hardcoded
@@ -33,9 +33,8 @@ class ApiConfig {
   // ── Open-Meteo (weather) ──────────────────────────────────────────────────
   static const String openMeteoEndpoint = 'https://api.open-meteo.com/v1/forecast';
   static const Duration openMeteoTimeout = Duration(seconds: 4);
-  // Open-Meteo's free tier is non-commercial. Move to commercial tier (or
-  // paid alternative) before monetising DriveIn — insurer pilots, paid
-  // app, etc.
+  // Open-Meteo's free tier is non-commercial use only. Any commercial
+  // deployment needs their paid tier or an equivalent provider.
 
   // ── Secret-backed services (examples for the future) ──────────────────────
   // static String get someApiKey =>

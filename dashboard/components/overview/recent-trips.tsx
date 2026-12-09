@@ -1,9 +1,8 @@
 // Right-side panel on the Overview page replacing the cut live
-// fleet map (per the M2 planning conversation). Shows the 5 most
+// fleet map. Shows the 5 most
 // recent trips across the fleet with driver name + score + when.
 //
-// Click → /drivers/[id]/trips/[trip_id] which renders the M4
-// per-trip detail page once that ships.
+// Click → /drivers/[id]/trips/[trip_id], the per-trip detail page.
 
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";

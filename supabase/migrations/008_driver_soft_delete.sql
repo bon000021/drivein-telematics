@@ -1,5 +1,5 @@
 -- Migration 008 — soft-delete for drivers.
--- Decided 2026-05-27 during A2 review: deleting a driver shouldn't
+-- Deleting a driver shouldn't
 -- destroy their trip data (compliance, insurance investigations,
 -- year-over-year analytics, re-joining drivers all want it
 -- preserved).

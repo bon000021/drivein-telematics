@@ -17,14 +17,14 @@ export default async function DriversPage() {
   if (!viewer) return null; // layout guards, defensive
 
   if (viewer.fleets.length === 0) {
-    // Admin-without-fleet: no driver list to render here. M6 admin
-    // mode will expose cross-fleet driver management.
+    // Admin-without-fleet: no driver list to render here. Cross-fleet
+    // driver management lives under /admin instead.
     return (
       <div className="p-8 space-y-2 max-w-2xl">
         <h1 className="text-2xl font-semibold">Drivers</h1>
         <p className="text-muted-foreground text-sm">
-          You&apos;re a DriveIn admin with no fleet membership. Cross-
-          fleet driver management lands in Milestone 6.
+          You&apos;re a DriveIn admin with no fleet membership. Use the
+          admin views for cross-fleet driver management.
         </p>
       </div>
     );

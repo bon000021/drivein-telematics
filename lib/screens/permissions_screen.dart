@@ -6,9 +6,9 @@
 // **Required steps: Location, Background location, Notifications,
 // Battery optimisation.** Continue stays disabled and the overlay
 // stays on screen until every one is granted. (The OEM kill-list tile
-// was removed 2026-06-20 — see note below the imports.)
+// was removed — see note below the imports.)
 //
-// **Why battery optimisation is required (added 2026-05-28 after the
+// **Why battery optimisation is required (added after the
 // Doze diagnostic from real-driving CSVs):** even with our
 // PARTIAL_WAKE_LOCK held during a trip, aggressive OEM kill lists
 // (Samsung One UI Never-sleeping, Xiaomi MIUI Auto-start, Oppo/Realme
@@ -18,11 +18,11 @@
 // whitelist covers stock Android; Samsung/Xiaomi/Oppo/Vivo get a
 // secondary "Open OEM settings" affordance for the separate kill list.
 //
-// **Background location: Required again as of 2026-06-15 — the fourth
+// **Background location: Required again — the fourth
 // flip on this permission, and the data is now decisive.** History:
-// Optional (pre-2026-05-27) → 9-15 min gaps → Required (2026-05-27) →
-// fixed → demoted to whileInUse (2026-06-03, regulatory posture) →
-// Android 13 lost ~20 min of EVERY trip (2026-06-15) → Required again.
+// Optional → 9-15 min gaps → Required →
+// fixed → demoted to whileInUse (regulatory posture) →
+// Android 13 lost ~20 min of EVERY trip → Required again.
 //
 // Why whileInUse fails pre-Android-14: the "foreground service +
 // FOREGROUND_SERVICE_LOCATION counts as in-use" rule that justified
@@ -57,7 +57,7 @@ import '../services/battery_optimization/battery_optimization.dart';
 import '../services/permissions/native_permission_settings.dart';
 
 // NB: the OEM kill-list tile (Samsung "Never sleeping apps" / Xiaomi
-// auto-start / etc.) was removed 2026-06-20. It was unusable on
+// auto-start / etc.) was removed. It was unusable on
 // sideloaded Samsung builds (the app doesn't appear in the add-list —
 // only Play-installed apps do), and background location being Required
 // again is the actual Doze fix. The BatteryOptimization service keeps
@@ -74,7 +74,7 @@ bool _permissionsDialogShowing = false;
 /// True if every REQUIRED permission is currently granted: Location,
 /// Background location, Notifications, Battery optimisation.
 ///
-/// **Background location is Required again as of 2026-06-15** after an
+/// **Background location is Required again** after an
 /// Android 13 drive lost ~20 min of every trip on whileInUse-only.
 /// Held unconditionally for now — the "Android 14+ doesn't need it"
 /// hypothesis is unverified; once confirmed on a real Android 14
@@ -236,7 +236,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
   /// Background-location request. Android 10+ requires foreground
   /// location granted first, then "Allow all the time" — which on
   /// Android 11+ can only be granted from Settings, not an in-app
-  /// dialog, so we deep-link there. Re-promoted to Required 2026-06-15
+  /// dialog, so we deep-link there. Re-promoted to Required
   /// after Android 13 lost ~20 min of every trip on whileInUse alone.
   Future<void> _requestBackgroundLocation() async {
     final fg = await Geolocator.checkPermission();
@@ -265,7 +265,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
   /// Battery-optimisation action: pops the standard Android "Allow
   /// {app} to ignore battery optimisations?" dialog (the
   /// ignoreBatteryOptimizations whitelist). The OEM-specific kill-list
-  /// step that used to live alongside this was removed 2026-06-20 —
+  /// step that used to live alongside this was removed —
   /// see the note at the top of the file.
   Future<void> _requestBatteryWhitelist() async {
     await BatteryOptimization.requestWhitelist();

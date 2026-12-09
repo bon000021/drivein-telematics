@@ -41,7 +41,7 @@ fleet — too much ceremony before then.
 - **Per-fleet data isolation** → enforced by RLS in `policies.sql`.
   Read [policies.sql](policies.sql) top-to-bottom — comments explain
   the threat model.
-- **Authentication for the dashboard (Part 3)** → Supabase Auth email
+- **Authentication for the dashboard** → Supabase Auth email
   magic link, mapped to fleets via `fleet_users`. Drivers (the phone
   app) are NOT authenticated individually yet — they all share the
   anon key. See SETUP.md step 8 + the comment block at the top of
@@ -49,14 +49,13 @@ fleet — too much ceremony before then.
 
 ## Future work tracked here
 
-- **Per-driver JWTs (option (c)).** When the first paying customer
-  asks for "real" driver auth, replace the `with check (true)`
+- **Per-driver JWTs.** When a deployment needs real per-driver
+  auth, replace the `with check (true)`
   policy in policies.sql with a JWT-claim check, and add a Supabase
   Edge Function that mints per-driver tokens from a fleet-join code.
 - **Trip-events table.** The current schema only stores trip
   summaries. Per-event detail (lat/lng of each harsh-event) goes
-  here when the dashboard needs to render harsh-event maps. Spec
-  exists in [`../prompts/fleet_dashboard_architecture.md`](../prompts/fleet_dashboard_architecture.md).
+  here when the dashboard needs to render harsh-event maps.
 - **On-demand raw CSV fetch.** For incidents that warrant deep
   inspection, we'd add a small endpoint that asks the phone for the
   per-trip CSV blob. Today the CSVs stay on-device.

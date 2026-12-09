@@ -1,4 +1,4 @@
-// Tests for the fleet upload pipeline (Part 1).
+// Tests for the fleet upload pipeline.
 //
 // Scope per the spec:
 //   - payload serializer produces correct JSON shape
@@ -128,7 +128,7 @@ void main() {
         appVersion: '1.0.0+1',
       );
 
-      // Top-level keys match the Part 2.5 schema exactly.
+      // Top-level keys match the schema exactly.
       expect(
         payload.keys.toSet(),
         {

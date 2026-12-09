@@ -41,7 +41,7 @@ class _HomeScreenState extends State<HomeScreen>
   bool _vehicleVerified = false;
   bool _weeklyHidden = false;
   // Upload-health banner state. `_fleetIdSet` false → trips silently
-  // drop (the failure that lost 2 trips on 2026-06-04). `_pendingCount`
+  // drop (the failure that lost 2 trips). `_pendingCount`
   // > 0 → trips queued but not yet uploaded. Both surfaced so the
   // driver never has to wonder whether their data is making it out.
   bool _fleetIdSet = true;

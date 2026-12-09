@@ -5,14 +5,13 @@
 // Columns: name, trips (7d), avg score (7d, colour-coded), trend
 // (this week vs last week), last active.
 //
-// Default sort = avg score ascending (riskiest first), per the
-// Part 3 spec. Click a column header to re-sort by that column.
+// Default sort = avg score ascending (riskiest first). Click a
+// column header to re-sort by that column.
 // Sort state is local — no URL persistence yet; the dashboard is
 // small enough that re-sorting on every nav isn't a concern.
 //
-// The whole row is clickable (per spec — drill into per-driver
-// detail in Milestone 3); for now the link target just goes to
-// /drivers/[id] which renders the M3 placeholder.
+// The whole row is clickable, drilling into the per-driver detail
+// page at /drivers/[id].
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -71,8 +70,8 @@ export function DriverTable({ drivers }: { drivers: OverviewDriverRow[] }) {
   if (drivers.length === 0) {
     return (
       <div className="rounded-md border border-border bg-card p-8 text-center text-sm text-muted-foreground">
-        No drivers on this fleet yet. Add drivers via the Supabase
-        dashboard (Milestone 5 will bring management UI in-app).
+        No drivers on this fleet yet. Add or invite drivers from the
+        Drivers page.
       </div>
     );
   }

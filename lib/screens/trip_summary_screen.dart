@@ -288,7 +288,7 @@ class _TripSummaryScreenState extends State<TripSummaryScreen>
 
   Future<BitmapDescriptor> _createDotMarker(Color color) async {
     // 12 dp dot, 1.5 dp white stroke, 24 dp halo at 25% opacity — per the
-    // README spec. Painted at 4× density so the map rendering stays crisp.
+    // Painted at 4× density so the map rendering stays crisp.
     const double size = 96;
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder);
@@ -904,7 +904,7 @@ class _TripSummaryScreenState extends State<TripSummaryScreen>
     // The trailing line on Context only adds value when the engine sets a
     // non-default label. "Normal" carries no information, so we suppress
     // it. Result format: "Night Drive", or null when normal. (Rush Hour
-    // was muted in TripEngine 2026-05-28; see comment there.)
+    // was muted in TripEngine; see comment there.)
     final ctxTrailing = widget.contextLabel == 'Normal' || widget.contextLabel.isEmpty
         ? null
         : widget.contextLabel;

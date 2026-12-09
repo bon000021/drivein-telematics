@@ -7,9 +7,9 @@
 //    has a short timeout and falls back to [WeatherCondition.clear] on any
 //    failure — callers should still wrap the call in their own timeout
 //    discipline if they can't tolerate a few seconds of latency.
-// ⚠️ Open-Meteo's free tier is for non-commercial use. Before monetising
-//    DriveIn (insurer pilots, paid app), switch to a commercial tier or
-//    a paid alternative. See lib/config/api_config.dart.
+// NOTE: Open-Meteo's free tier is for non-commercial use only. Any
+//    commercial deployment needs their paid tier or an equivalent
+//    provider. See lib/config/api_config.dart.
 
 import 'dart:async';
 import 'dart:convert';

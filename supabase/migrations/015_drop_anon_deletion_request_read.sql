@@ -12,9 +12,9 @@
 -- (PII). The anon key ships inside every APK and is extractable by
 -- design, so this was an unauthenticated read of real user data.
 --
--- Flagged by the 2026-07-05 pre-Play security audit. Nothing consumes
+-- Flagged by a pre-release security audit. Nothing consumes
 -- this read path today — the phone-side "request deletion" UI is still
--- deferred (see phone-deletion-request TODO), so dropping the policy
+-- deferred, so dropping the policy
 -- breaks nothing.
 --
 -- When the phone-side UI ships, re-add a SCOPED read. Without

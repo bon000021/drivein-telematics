@@ -23,7 +23,7 @@ import { Label } from "@/components/ui/label";
 import { createDriver, updateDriver } from "@/lib/actions/drivers";
 import type { ManagedDriver } from "@/lib/queries/drivers";
 
-// Vehicle-class selector removed for the pilot (2026-07-05): every
+// Vehicle-class selector removed for the pilot: every
 // pilot driver is a car, and exposing the choice invited
 // misconfiguration (a wrong class silently changes scoring
 // thresholds). New drivers are created as 'car'; edits preserve

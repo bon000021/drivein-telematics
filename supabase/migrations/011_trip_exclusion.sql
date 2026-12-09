@@ -67,7 +67,7 @@ where d.deleted_at is null
 group by d.id, d.fleet_id, d.name, d.vehicle_class;
 
 -- ── 3. RLS: fleet members can UPDATE trips in their fleet ───────────
--- The Part 2 trips table only had SELECT + INSERT policies. We need
+-- The base trips table only had SELECT + INSERT policies. We need
 -- UPDATE for the exclude / un-exclude toggle. Scope: only the
 -- specific columns the dashboard manages — RLS itself can't restrict
 -- columns, so we rely on the dashboard server action to only touch

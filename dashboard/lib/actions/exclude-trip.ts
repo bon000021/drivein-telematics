@@ -8,8 +8,7 @@
 // Different from the driver-request-approve flow (deletion-
 // requests.ts) — that hard-deletes the trip and is initiated by
 // the driver. Exclusion is initiated by the manager and is a soft,
-// reversible state. Both surfaces coexist (hybrid model decided
-// 2026-05-28).
+// reversible state. Both surfaces coexist (hybrid model).
 
 import { revalidatePath } from "next/cache";
 
