@@ -253,9 +253,15 @@ def main():
     print("=" * 80)
     # Sort by date
     by_date = sorted(results, key=lambda r: r["file"])
-    pre_517 = [r for r in by_date if r["file"] < "trip_2026-05-17"]
-    post_517 = [r for r in by_date if r["file"] >= "trip_2026-05-17"]
-    post_520 = [r for r in by_date if r["file"] >= "trip_2026-05-20"]
+    # Cohort cutoffs. Set each to the export date on which a scoring
+    # change landed, so the before/after comparison below is
+    # meaningful for your own dataset.
+    cohort_a = "trip_2025-03-17"  # e.g. the day the cluster filter shipped
+    cohort_b = "trip_2025-03-20"  # e.g. the day the wake lock shipped
+
+    pre_a = [r for r in by_date if r["file"] < cohort_a]
+    post_a = [r for r in by_date if r["file"] >= cohort_a]
+    post_b = [r for r in by_date if r["file"] >= cohort_b]
     last_3 = by_date[-3:]
 
     def mean(xs):
@@ -282,9 +288,9 @@ def main():
         print(f"  mean low-conf/trip:{mean(lc):.1f}")
         print(f"  mean bursts:       {mean(bursts):.1f}")
 
-    cohort("Pre 2026-05-17 (legacy / pre-cluster-filter)", pre_517)
-    cohort("From 2026-05-17 onwards (cluster filter live)", post_517)
-    cohort("From 2026-05-20 onwards (wake-lock + layered re-eval)", post_520)
+    cohort(f"Before {cohort_a[5:]} (legacy / pre-cluster-filter)", pre_a)
+    cohort(f"From {cohort_a[5:]} onwards (cluster filter live)", post_a)
+    cohort(f"From {cohort_b[5:]} onwards (wake-lock + layered re-eval)", post_b)
     cohort("Last 3 trips", last_3)
 
 

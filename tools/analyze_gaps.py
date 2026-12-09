@@ -101,13 +101,10 @@ def analyze_file(path, gap_threshold_s=5):
 
 
 def main():
-    # Focus on the most recent 4 trips with visible gaps
+    # Put the exported CSVs you want to inspect here. Exported trip
+    # files are named trip_<ISO timestamp>.csv.
     targets = [
-        "trip_2026-05-25T10-24-50.csv",
-        "trip_2026-05-27T10-36-26.csv",
-        "trip_2026-05-27T19-45-20.csv",
-        "trip_2026-05-28T11-15-34.csv",
-        "trip_2026-05-28T20-05-17.csv",
+        # "trip_2025-03-23T19-50-00.csv",
     ]
     for fn in targets:
         path = os.path.join(TRIPS_DIR, fn)

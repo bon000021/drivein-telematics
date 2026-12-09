@@ -1,4 +1,4 @@
-// One-off demo runner: feeds the 16 beta trips' summary data through
+// One-off demo runner: feeds a synthetic trip history through
 // lib/intelligence/trends.dart and prints the resulting insights to
 // stdout. Run with:
 //   flutter test test/intelligence/insights_demo.dart
@@ -12,31 +12,32 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:drivein/intelligence/trends.dart';
 
 void main() {
-  test('print insights across all 16 beta trips', () {
-    // Trip data extracted from CSV headers (legacy_score) +
-    // observed raw event counts. Distance/maxSpeed/hour come from
-    // the earlier analysis runs.
+  test('print insights across a synthetic trip history', () {
+    // Synthetic data, shaped to exercise every analytic below:
+    // morning/evening pairs over three weeks, a mix of clean and
+    // event-heavy trips, and a poor final trip so the anomaly
+    // check has something to flag.
     final trips = <TripSummary>[
-      _t('2026-05-07T18:31:42', 70, 0.0, 0, 0, 2, 0, 1, 18),
-      _t('2026-05-07T19:04:17', 100, 9.5, 18, 0, 0, 0, 0, 19),
-      _t('2026-05-10T21:17:40', 97, 7.4, 97, 0, 0, 2, 0, 21),
-      _t('2026-05-10T21:36:10', 29, 10.4, 86, 7, 16, 5, 2, 21),
-      _t('2026-05-14T19:56:52', 40, 26.9, 98, 5, 1, 2, 1, 19),
-      _t('2026-05-15T10:08:28', 70, 26.9, 106, 0, 0, 0, 0, 10),
-      _t('2026-05-17T13:41:35', 68, 23.5, 97, 0, 3, 5, 0, 13),
-      _t('2026-05-17T15:14:17', 70, 24.7, 85, 0, 2, 1, 0, 15),
-      _t('2026-05-17T18:58:08', 100, 12.9, 98, 0, 0, 0, 0, 18),
-      _t('2026-05-17T21:17:37', 100, 12.9, 107, 1, 1, 0, 0, 21),
-      _t('2026-05-18T10:28:12', 79, 27.7, 115, 15, 3, 2, 0, 10),
-      _t('2026-05-18T19:10:24', 80, 29.4, 103, 0, 0, 0, 0, 19),
-      _t('2026-05-20T10:33:19', 68, 28.8, 115, 11, 5, 9, 0, 10),
-      _t('2026-05-20T19:22:29', 84, 28.5, 103, 2, 8, 10, 0, 19),
-      _t('2026-05-21T10:52:17', 61, 28.8, 115, 12, 25, 30, 0, 10),
-      _t('2026-05-21T19:13:33', 69, 27.2, 108, 13, 0, 14, 0, 19),
+      _t('2025-03-02T08:15:00', 88, 6.2, 62, 1, 0, 1, 0, 8),
+      _t('2025-03-02T18:40:00', 95, 11.0, 78, 0, 0, 0, 0, 18),
+      _t('2025-03-05T08:05:00', 72, 14.3, 91, 3, 2, 4, 0, 8),
+      _t('2025-03-05T19:20:00', 84, 13.8, 84, 1, 1, 2, 0, 19),
+      _t('2025-03-08T09:30:00', 91, 20.5, 96, 0, 1, 1, 0, 9),
+      _t('2025-03-08T21:10:00', 66, 18.2, 104, 4, 3, 6, 0, 21),
+      _t('2025-03-11T08:25:00', 79, 22.0, 88, 2, 2, 3, 0, 8),
+      _t('2025-03-11T18:55:00', 87, 19.4, 92, 1, 0, 2, 0, 18),
+      _t('2025-03-14T09:45:00', 100, 9.1, 70, 0, 0, 0, 0, 9),
+      _t('2025-03-14T19:05:00', 74, 25.6, 108, 3, 4, 5, 0, 19),
+      _t('2025-03-17T08:10:00', 82, 24.8, 99, 2, 1, 4, 0, 8),
+      _t('2025-03-17T21:30:00', 61, 17.7, 112, 5, 6, 8, 0, 21),
+      _t('2025-03-20T09:15:00', 90, 21.3, 86, 1, 0, 1, 0, 9),
+      _t('2025-03-20T18:35:00', 77, 26.1, 101, 3, 2, 5, 0, 18),
+      _t('2025-03-23T08:40:00', 85, 23.9, 94, 2, 1, 3, 0, 8),
+      _t('2025-03-23T19:50:00', 43, 20.4, 118, 8, 11, 14, 1, 19),
     ];
 
     print('\n========================================');
-    print('INSIGHTS ACROSS ALL ${trips.length} BETA TRIPS');
+    print('INSIGHTS ACROSS ${trips.length} SYNTHETIC TRIPS');
     print('========================================\n');
 
     final summary = computeScoreSummary(trips);

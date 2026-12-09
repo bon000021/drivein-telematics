@@ -304,28 +304,28 @@ void main() {
   group('TripSummary.fromRow', () {
     test('parses a typical trips-table row', () {
       final t = TripSummary.fromRow({
-        'date': '2026-05-21T10:52:17.000',
+        'date': '2025-03-17T21:30:00.000',
         'score': 61,
         'seconds': 1880,
-        'distance_km': 28.8,
-        'max_speed': 115.4,
-        'harsh_braking': 12,
-        'harsh_accel': 25,
-        'sharp_turns': 30,
+        'distance_km': 17.7,
+        'max_speed': 112.0,
+        'harsh_braking': 5,
+        'harsh_accel': 6,
+        'sharp_turns': 8,
         'speeding_count': 5,
         'crash_count': 0,
         'smoothness_score': 65,
         'speed_score': 70,
         'context_score': 100,
         'consistency_score': 80,
-        'trip_hour': 10,
+        'trip_hour': 21,
         'contextlabelText': 'Normal',
         'speeding_seconds': 120,
       });
       expect(t.score, 61);
-      expect(t.distanceKm, 28.8);
-      expect(t.harshBraking, 12);
-      expect(t.tripHour, 10);
+      expect(t.distanceKm, 17.7);
+      expect(t.harshBraking, 5);
+      expect(t.tripHour, 21);
     });
 
     test('tolerates missing optional fields (older-schema trips)', () {
